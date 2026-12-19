@@ -28,4 +28,5 @@ docs/SPEC.md   仕様
 
 ## 公開
 
-GitHub Pages で `main` ブランチのルートを公開する想定です。
+GitHub Pages で `main` ブランチのルートを公開しています。
+URL: https://mo646.github.io/Git-command-karuta/

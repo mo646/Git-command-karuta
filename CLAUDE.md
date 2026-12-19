@@ -1,4 +1,4 @@
-# git-karuta の作業ルール
+# Git-command-karuta の作業ルール
 
 ## 言語
 - Markdown ファイル（README.md、docs/ 以下など）の説明文は日本語で書く
