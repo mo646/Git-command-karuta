@@ -1,0 +1,52 @@
+# git-karuta 仕様（たたき台）
+
+## コンセプト
+git コマンドを覚えるための、1人用タイムアタック式カルタ。
+
+## 決定事項
+| 項目 | 内容 |
+|---|---|
+| 遊び方 | 1人でタイムアタック |
+| 札の向き | 「説明 → コマンド」と「コマンド → 説明」を切り替え可能 |
+| 難易度 | 初級・中級・上級から選択 |
+| 公開先 | GitHub Pages |
+
+## ゲームの流れ
+1. **スタート画面**で、難易度と札の向きを選ぶ
+2. **場**に取り札を 12 枚並べる（選んだ難易度の札からランダムに選ぶ）
+3. **読み札**を画面上部に表示する（1文字ずつ表示して「読み上げ」の雰囲気を出す）
+4. 正しい取り札をクリックまたはタップする
+   - 正解：札が場から消えて、次の読み札へ
+   - お手つき：札が揺れて、タイムに +3 秒
+5. 12 枚すべて取ったら**結果画面**へ
+   - タイム（ペナルティ込み）とお手つき数を表示する
+   - 難易度・向きごとの自己ベストをブラウザに保存する（localStorage）
+
+## 札の候補
+| 難易度 | コマンド |
+|---|---|
+| 初級 | `init` `clone` `status` `add` `commit -m` `push` `pull` `fetch` `log` `diff` `branch` `switch` `switch -c` `merge` `remote -v` |
+| 中級 | `stash` `stash pop` `restore` `restore --staged` `reset --soft HEAD~1` `reset --hard` `commit --amend` `revert` `tag` `rebase` `log --oneline --graph` `diff --staged` `branch -d` `push -u origin` `cherry-pick` |
+| 上級 | `rebase -i` `reflog` `bisect` `worktree add` `blame` `clean -fd` `add -p` `commit --fixup` `push --force-with-lease` `submodule update --init` `sparse-checkout` `stash -p` `log -S` `switch --orphan` `rerere` |
+
+各難易度 15 枚から 12 枚を出すので、毎回少しずつ違う組み合わせになる。
+
+## 技術
+- HTML・CSS・JavaScript のみ（ビルド不要、ライブラリなし）
+- 札のデータは `js/cards.js` にまとめ、追加しやすくする
+- スマホでも遊べるレスポンシブ表示
+- GitHub Pages は `main` ブランチのルートから公開する
+
+## 構成案
+```
+index.html
+css/style.css
+js/cards.js   … 札データ
+js/game.js    … ゲームの処理
+docs/SPEC.md  … この仕様
+```
+
+## 今回は作らないもの（将来の候補）
+- 読み上げ音声
+- オンラインランキング
+- CPU 対戦・2人対戦

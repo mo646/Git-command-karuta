@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>git かるた</title>
+  <meta name="description" content="git コマンドを覚える、1人用タイムアタック式のカルタ">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎴</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="container">
+
+    <!-- タイトル画面 -->
+    <section id="view-title" class="view view-title">
+      <header class="title-header">
+        <p class="title-sub">コマンドを覚える札遊び</p>
+        <h1 class="title-logo"><span class="title-git">git</span> かるた</h1>
+      </header>
+
+      <form id="settings" class="settings">
+        <fieldset class="setting">
+          <legend>難易度</legend>
+          <div class="segmented">
+            <label><input type="radio" name="level" value="beginner" checked><span>初級</span></label>
+            <label><input type="radio" name="level" value="intermediate"><span>中級</span></label>
+            <label><input type="radio" name="level" value="advanced"><span>上級</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="setting">
+          <legend>札の向き</legend>
+          <div class="segmented">
+            <label><input type="radio" name="mode" value="desc-to-cmd" checked><span>説明 → コマンド</span></label>
+            <label><input type="radio" name="mode" value="cmd-to-desc"><span>コマンド → 説明</span></label>
+          </div>
+        </fieldset>
+
+        <p class="best-record">自己ベスト：<span id="title-best">まだ記録がありません</span></p>
+
+        <button type="submit" class="btn btn-primary btn-start">はじめる</button>
+      </form>
+
+      <section class="howto" aria-labelledby="howto-heading">
+        <h2 id="howto-heading">遊び方</h2>
+        <ol>
+          <li>場に取り札が 12 枚並びます。</li>
+          <li>読み札が読まれたら、それに合う取り札をすばやくクリックします。</li>
+          <li>まちがえるとお手つきで、タイムに 3 秒加算されます。</li>
+          <li>12 枚すべて取るまでのタイムを競います。</li>
+        </ol>
+      </section>
+    </section>
+
+    <!-- ゲーム画面 -->
+    <section id="view-game" class="view view-game" hidden>
+      <div class="status-bar">
+        <div class="status-item"><span class="status-label">残り</span><span id="remaining" class="status-value">12</span></div>
+        <div class="status-item"><span class="status-label">タイム</span><span id="timer" class="status-value">0:00.0</span></div>
+        <div class="status-item"><span class="status-label">お手つき</span><span id="misses" class="status-value">0</span></div>
+        <button type="button" id="btn-quit" class="btn btn-quiet">やめる</button>
+      </div>
+
+      <div class="yomifuda" id="yomifuda">
+        <span class="yomifuda-label">読み札</span>
+        <p id="yomifuda-text" class="yomifuda-text" aria-hidden="true"></p>
+        <p id="yomifuda-live" class="visually-hidden" aria-live="polite"></p>
+        <span id="penalty" class="penalty" aria-hidden="true">+3秒</span>
+      </div>
+
+      <div id="field" class="field" aria-label="取り札"></div>
+    </section>
+
+    <!-- 結果画面 -->
+    <section id="view-result" class="view view-result" hidden>
+      <h2 class="result-heading">結果</h2>
+      <p id="result-conditions" class="result-conditions"></p>
+      <div class="result-score">
+        <div class="score-item"><span class="score-label">タイム</span><span id="result-time" class="score-value"></span></div>
+        <div class="score-item"><span class="score-label">お手つき</span><span id="result-misses" class="score-value"></span></div>
+      </div>
+      <p id="result-best" class="result-best"></p>
+
+      <div class="result-actions">
+        <button type="button" id="btn-retry" class="btn btn-primary">もう一度</button>
+        <button type="button" id="btn-title" class="btn">タイトルへ</button>
+      </div>
+
+      <section class="review" aria-labelledby="review-heading">
+        <h3 id="review-heading">今回の札</h3>
+        <ul id="review-list" class="review-list"></ul>
+      </section>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <a href="https://github.com/mo646/git-karuta">GitHub</a>
+  </footer>
+
+  <script src="js/cards.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
