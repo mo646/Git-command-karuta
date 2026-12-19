@@ -133,35 +133,47 @@
     el.titleBest.textContent = describeBest(loadBest(getSetting('level'), getSetting('mode')));
   }
 
-  // ---------- 前回出た札 ----------
+  // ---------- 出た札の記録 ----------
+  // まだ出ていない札から順に出し、全部の札が一度ずつ出たら、また最初から数え直す。
 
-  const lastKey = (level) => `git-karuta:last:${level}`;
+  const seenKey = (level) => `git-karuta:seen:${level}`;
 
-  function loadLastCmds(level) {
+  function loadSeen(level) {
     try {
-      const raw = localStorage.getItem(lastKey(level));
-      return new Set(raw ? JSON.parse(raw) : []);
+      const raw = localStorage.getItem(seenKey(level));
+      return raw ? JSON.parse(raw) : [];
     } catch {
-      return new Set();
+      return [];
     }
   }
 
-  function saveLastCmds(level, cards) {
+  function saveSeen(level, cmds) {
     try {
-      localStorage.setItem(lastKey(level), JSON.stringify(cards.map((card) => card.cmd)));
+      localStorage.setItem(seenKey(level), JSON.stringify(cmds));
     } catch {
       // 保存できない環境では、毎回すべての札からランダムに選ぶ
     }
   }
 
-  /** 前回出なかった札を優先して、12 枚を選ぶ */
+  /** まだ出ていない札を優先して、12 枚を選ぶ */
   function pickCards(level) {
-    const last = loadLastCmds(level);
     const pool = CARDS[level];
-    const fresh = shuffle(pool.filter((card) => !last.has(card.cmd)));
-    const repeat = shuffle(pool.filter((card) => last.has(card.cmd)));
-    const picked = fresh.concat(repeat).slice(0, FIELD_SIZE);
-    saveLastCmds(level, picked);
+    const seen = loadSeen(level);
+    const seenSet = new Set(seen);
+    const fresh = shuffle(pool.filter((card) => !seenSet.has(card.cmd)));
+
+    if (fresh.length >= FIELD_SIZE) {
+      const picked = fresh.slice(0, FIELD_SIZE);
+      saveSeen(level, seen.concat(picked.map((card) => card.cmd)));
+      return picked;
+    }
+
+    // 残りが 12 枚に足りないときは、残りを全部出し、足りない分は
+    // 直前のゲームに出ていない札から補う。そこから新しい一巡を始める。
+    const lastGame = new Set(seen.slice(-FIELD_SIZE));
+    const filler = shuffle(pool.filter((card) => seenSet.has(card.cmd) && !lastGame.has(card.cmd)));
+    const picked = fresh.concat(filler).slice(0, FIELD_SIZE);
+    saveSeen(level, picked.map((card) => card.cmd));
     return picked;
   }
 
