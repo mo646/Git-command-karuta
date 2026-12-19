@@ -7,7 +7,7 @@
   const NEXT_DELAY_MS = 450;
 
   const LEVEL_LABELS = { beginner: '初級', intermediate: '中級', advanced: '上級' };
-  const MODE_LABELS = { 'desc-to-cmd': '説明 → コマンド', 'cmd-to-desc': 'コマンド → 説明' };
+  const MODE_LABELS = { 'desc-to-cmd': 'コマンドを当てる', 'cmd-to-desc': '意味を当てる' };
 
   const $ = (sel) => document.querySelector(sel);
 
@@ -354,5 +354,7 @@
     showView('title');
   });
 
+  $('#git-version').textContent =
+    `収録しているコマンドは Git ${GIT_VERSION.min} 以降で使えます（Git ${GIT_VERSION.tested} で動作を確認）。`;
   updateTitleBest();
 })();

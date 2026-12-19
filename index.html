@@ -29,10 +29,10 @@
         </fieldset>
 
         <fieldset class="setting">
-          <legend>札の向き</legend>
-          <div class="segmented">
-            <label><input type="radio" name="mode" value="desc-to-cmd" checked><span>説明 → コマンド</span></label>
-            <label><input type="radio" name="mode" value="cmd-to-desc"><span>コマンド → 説明</span></label>
+          <legend>モード</legend>
+          <div class="segmented segmented-detail">
+            <label><input type="radio" name="mode" value="desc-to-cmd" checked><span><strong>コマンドを当てる</strong><small>説明を読んで、コマンドの札を取る</small></span></label>
+            <label><input type="radio" name="mode" value="cmd-to-desc"><span><strong>意味を当てる</strong><small>コマンドを読んで、説明の札を取る</small></span></label>
           </div>
         </fieldset>
 
@@ -49,6 +49,7 @@
           <li>まちがえるとお手つきで、タイムに 3 秒加算されます。</li>
           <li>12 枚すべて取るまでのタイムを競います。</li>
         </ol>
+        <p class="git-version" id="git-version"></p>
       </section>
     </section>
 
