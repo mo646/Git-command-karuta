@@ -9,5 +9,6 @@
 
 ## 構成
 - HTML・CSS・JavaScript のみで作る（ビルド不要、ライブラリなし）
-- 札のデータは `js/cards.js`、ゲームの処理は `js/game.js`
+- 札のデータ（解説の文章も含む）は `js/cards.js`、ゲームの処理は `js/game.js`、解説ページは `guide.html` と `js/guide.js`
+- 札を足したら、Git で実際に動くことを確かめ、`GIT_VERSION.min` を見直す
 - 仕様は `docs/SPEC.md` にまとめる

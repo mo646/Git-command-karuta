@@ -6,7 +6,6 @@
   const TYPE_INTERVAL_MS = 55;
   const NEXT_DELAY_MS = 450;
 
-  const LEVEL_LABELS = { beginner: '初級', intermediate: '中級', advanced: '上級' };
   const MODE_LABELS = { 'desc-to-cmd': 'コマンドを当てる', 'cmd-to-desc': 'コマンドの意味を当てる' };
 
   const $ = (sel) => document.querySelector(sel);
@@ -134,15 +133,45 @@
     el.titleBest.textContent = describeBest(loadBest(getSetting('level'), getSetting('mode')));
   }
 
+  // ---------- 前回出た札 ----------
+
+  const lastKey = (level) => `git-karuta:last:${level}`;
+
+  function loadLastCmds(level) {
+    try {
+      const raw = localStorage.getItem(lastKey(level));
+      return new Set(raw ? JSON.parse(raw) : []);
+    } catch {
+      return new Set();
+    }
+  }
+
+  function saveLastCmds(level, cards) {
+    try {
+      localStorage.setItem(lastKey(level), JSON.stringify(cards.map((card) => card.cmd)));
+    } catch {
+      // 保存できない環境では、毎回すべての札からランダムに選ぶ
+    }
+  }
+
+  /** 前回出なかった札を優先して、12 枚を選ぶ */
+  function pickCards(level) {
+    const last = loadLastCmds(level);
+    const pool = CARDS[level];
+    const fresh = shuffle(pool.filter((card) => !last.has(card.cmd)));
+    const repeat = shuffle(pool.filter((card) => last.has(card.cmd)));
+    const picked = fresh.concat(repeat).slice(0, FIELD_SIZE);
+    saveLastCmds(level, picked);
+    return picked;
+  }
+
   // ---------- ゲーム進行 ----------
 
   function startGame() {
     clearTimers();
     state.level = getSetting('level');
     state.mode = getSetting('mode');
-    state.cards = shuffle(CARDS[state.level])
-      .slice(0, FIELD_SIZE)
-      .map((card, i) => ({ ...card, id: i }));
+    state.cards = pickCards(state.level).map((card, i) => ({ ...card, id: i }));
     state.readOrder = shuffle(state.cards);
     state.readIndex = 0;
     state.current = null;
@@ -320,9 +349,13 @@
       li.className = 'review-item';
       if (state.missedIds.has(card.id)) li.classList.add('missed');
 
-      const cmd = document.createElement('code');
+      const cmd = document.createElement('a');
       cmd.className = 'review-cmd';
-      renderCommand(cmd, card.cmd);
+      cmd.href = `guide.html#${cardId(card.cmd)}`;
+      cmd.title = '解説を見る';
+      const code = document.createElement('code');
+      renderCommand(code, card.cmd);
+      cmd.append(code);
 
       const desc = document.createElement('span');
       desc.className = 'review-desc';

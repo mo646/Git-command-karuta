@@ -11,10 +11,13 @@ git コマンドを覚えるための、1人用タイムアタック式カルタ
 | 対象の Git | Git 2.25 以降（Git 2.43.0 で全コマンドの動作を確認） |
 | 難易度 | 初級・中級・上級から選択 |
 | 公開先 | GitHub Pages |
+| 札の枚数 | 各難易度 30 枚（全 90 枚） |
+| 解説ページ | `guide.html` で全部の札の説明と使用例を見られる |
+| アイコン | iPhone のホーム画面用に 180×180 の PNG を用意 |
 
 ## ゲームの流れ
 1. **スタート画面**で、難易度とモードを選ぶ
-2. **場**に取り札を 12 枚並べる（選んだ難易度の札からランダムに選ぶ）
+2. **場**に取り札を 12 枚並べる（選んだ難易度の札からランダムに選ぶ。前回出た札は後回しにして、続けて遊んでも同じ札が出にくいようにする）
 3. **読み札**を画面上部に表示する（1文字ずつ表示して「読み上げ」の雰囲気を出す）
 4. 正しい取り札をクリックまたはタップする
    - 正解：札が場から消えて、次の読み札へ
@@ -30,7 +33,7 @@ git コマンドを覚えるための、1人用タイムアタック式カルタ
 | 中級 | `stash` `stash pop` `restore` `restore --staged` `reset --soft HEAD~1` `reset --hard` `commit --amend` `revert` `tag` `rebase` `log --oneline --graph` `diff --staged` `branch -d` `push -u origin` `cherry-pick` |
 | 上級 | `rebase -i` `reflog` `bisect` `worktree add` `blame` `clean -fd` `add -p` `commit --fixup` `push --force-with-lease` `submodule update --init` `sparse-checkout` `stash -p` `log -S` `switch --orphan` `rerere` |
 
-各難易度 15 枚から 12 枚を出すので、毎回少しずつ違う組み合わせになる。
+上の表は最初の 15 枚。現在は各難易度 30 枚に増やしている（一覧は解説ページか `js/cards.js` を参照）。
 
 ## 技術
 - HTML・CSS・JavaScript のみ（ビルド不要、ライブラリなし）
@@ -40,10 +43,13 @@ git コマンドを覚えるための、1人用タイムアタック式カルタ
 
 ## 構成案
 ```
-index.html
+index.html    … ゲームの画面
+guide.html    … コマンド解説のページ
 css/style.css
-js/cards.js   … 札データ
+js/cards.js   … 札データ（解説の文章も含む）
 js/game.js    … ゲームの処理
+js/guide.js   … 解説ページの処理
+icons/        … ホーム画面用のアイコン
 docs/SPEC.md  … この仕様
 ```
 

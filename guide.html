@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>コマンド解説 | git かるた</title>
+  <meta name="description" content="git かるたに出てくる git コマンドの解説と使用例">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="gitかるた">
+  <meta name="theme-color" content="#f4eedf">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="container guide">
+    <header class="guide-header">
+      <a class="back-link" href="./">← かるたで遊ぶ</a>
+      <h1 class="guide-title"><span class="title-git">git</span> かるた コマンド解説</h1>
+      <p class="guide-lead">かるたに出てくるコマンドを、難易度ごとにまとめました。<br><span id="git-version"></span></p>
+    </header>
+
+    <div class="guide-tools">
+      <nav class="guide-nav" aria-label="難易度">
+        <a href="#beginner">初級</a>
+        <a href="#intermediate">中級</a>
+        <a href="#advanced">上級</a>
+      </nav>
+      <label class="guide-search">
+        <span class="visually-hidden">コマンドや説明で絞り込む</span>
+        <input type="search" id="guide-search" placeholder="絞り込み（例：stash、取り消し）" autocomplete="off">
+      </label>
+    </div>
+
+    <p id="guide-empty" class="guide-empty" hidden>見つかりませんでした。</p>
+    <div id="guide-body"></div>
+  </main>
+
+  <footer class="footer">
+    <a href="https://github.com/mo646/Git-command-karuta">GitHub</a>
+  </footer>
+
+  <script src="js/cards.js"></script>
+  <script src="js/guide.js"></script>
+</body>
+</html>

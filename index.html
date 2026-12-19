@@ -5,7 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>git かるた</title>
   <meta name="description" content="git コマンドを覚える、1人用タイムアタック式のカルタ">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎴</text></svg>">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="gitかるた">
+  <meta name="theme-color" content="#f4eedf">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -50,6 +53,7 @@
           <li>12 枚すべて取るまでのタイムを競います。</li>
         </ol>
         <p class="git-version" id="git-version"></p>
+        <p class="guide-link"><a href="guide.html">出題されるコマンドの解説を見る →</a></p>
       </section>
     </section>
 
@@ -88,7 +92,7 @@
       </div>
 
       <section class="review" aria-labelledby="review-heading">
-        <h3 id="review-heading">今回の札</h3>
+        <h3 id="review-heading">今回の札 <span class="review-hint">コマンドを押すと解説が開きます</span></h3>
         <ul id="review-list" class="review-list"></ul>
       </section>
     </section>
