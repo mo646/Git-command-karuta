@@ -7,7 +7,7 @@
   const NEXT_DELAY_MS = 450;
 
   const LEVEL_LABELS = { beginner: '初級', intermediate: '中級', advanced: '上級' };
-  const MODE_LABELS = { 'desc-to-cmd': 'コマンドを当てる', 'cmd-to-desc': '意味を当てる' };
+  const MODE_LABELS = { 'desc-to-cmd': 'コマンドを当てる', 'cmd-to-desc': 'コマンドの意味を当てる' };
 
   const $ = (sel) => document.querySelector(sel);
 

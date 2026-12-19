@@ -199,38 +199,19 @@ code,
 
 .segmented span {
   flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   padding: 0.55em 0.5em;
   text-align: center;
   cursor: pointer;
   font-size: 0.95rem;
+  word-break: keep-all; /* 折り返すときは <wbr> の位置で区切る */
   transition: background-color 0.15s, color 0.15s;
 }
 
 .segmented label + label span {
   border-left: 1px solid var(--ink);
-}
-
-.segmented-detail span {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  padding: 0.6em 0.8em;
-  line-height: 1.35;
-}
-
-.segmented-detail strong {
-  font-size: 1rem;
-}
-
-.segmented-detail small {
-  font-size: 0.78rem;
-  opacity: 0.8;
-}
-
-.segmented-detail {
-  border-radius: 14px;
 }
 
 .segmented input:checked + span {
